@@ -1,0 +1,15 @@
+# KoiFlame Frames — Chromium kiosk lines for Raspberry Pi OS (labwc).
+#
+# Append this file to ~/.config/labwc/autostart after you have signed in once
+# in a normal browser window. See the README for the full order of steps.
+#
+# Do not add --incognito. The frame needs a normal Chromium profile so the
+# sign-in and the saved photos survive a reboot.
+
+/usr/bin/python3 -m http.server 8090 --bind 127.0.0.1 --directory "$HOME/koiflame-frames" &
+
+if command -v lwrespawn >/dev/null 2>&1; then
+  lwrespawn /usr/bin/chromium --kiosk --noerrdialogs --disable-infobars --no-first-run --disable-translate --disable-session-crashed-bubble --password-store=basic --autoplay-policy=no-user-gesture-required http://127.0.0.1:8090/ &
+else
+  /usr/bin/chromium --kiosk --noerrdialogs --disable-infobars --no-first-run --disable-translate --disable-session-crashed-bubble --password-store=basic --autoplay-policy=no-user-gesture-required http://127.0.0.1:8090/ &
+fi
